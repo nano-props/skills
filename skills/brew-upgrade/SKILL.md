@@ -3,11 +3,4 @@ name: brew-upgrade
 description: 在 macOS 上批量升级 Homebrew 管理的软件，检查剩余更新并清理旧版本和缓存。适用于用户要求更新所有 brew 包时。
 ---
 
-在目标 Mac 上确认 `brew` 可用，按顺序逐条运行并检查退出状态。
-
-1. 运行 `brew update`。若失败，报告原因并停止。
-2. 运行 `brew upgrade`，升级 Homebrew 默认范围内所有可升级的包。若部分失败，记录包名和错误，继续检查。
-3. 运行 `brew outdated`，保存仍待升级的包名。只有命令成功且列表为空时才能报告没有待升级的包。
-4. 最后运行 `brew cleanup`，清理旧版本和过期下载缓存。
-
-汇总升级结果、剩余包、清理结果及各步骤的错误。检查失败时明确说明剩余更新未知。
+请先运行 brew update，成功后运行 brew upgrade 升级所有可升级的 Homebrew 包，再用 brew outdated 检查是否还有待升级的包，最后运行 brew cleanup 清理旧版本和过期的下载缓存。

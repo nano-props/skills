@@ -1,6 +1,8 @@
 ---
 name: bun-upgrade-global
-description: 在 macOS 上将 Bun 全局安装的顶层包逐个更新到 latest 并核对版本。适用于批量更新 Bun 全局工具，不涉及项目依赖或 Bun 本身。
+description: 在 macOS 上批量升级 Bun 全局包并核对安装版本。
 ---
 
-请运行 bun pm ls -g 列出全局安装的顶层包，再逐个执行 bun add -g <包名>@latest 更新到各自的 latest 版本，单个包更新失败时记录原因并继续，最后核对安装版本。
+1. 运行 `bun pm ls -g`，记录全局安装的顶层包及其版本。
+2. 逐个运行 `bun add -g <包名>@latest`，保留完整包名（如 `@scope/tool`）。若更新失败，记录包名和原因，继续更新下一个包。
+3. 再次运行 `bun pm ls -g`，核对安装版本，汇总版本变化和失败原因。
